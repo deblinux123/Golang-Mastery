@@ -2,20 +2,33 @@ package main
 
 import "fmt"
 
-// int | int64 | float64 | constraint
-func sum[T int | int64 | float64](a T, b T) T {
+// // int | int64 | float64 | constraint
+// func sum[T int | int64 | float64](a T, b T) T {
+// 	return a + b
+// }
+
+// // comparable
+// func contains[T comparable](input []T, value T) bool {
+// 	for _, v := range input {
+// 		if v == value {
+// 			return true
+// 		}
+// 	}
+
+// 	return false
+// }
+
+// custom constraint
+type Numbers interface {
+	int | int32 | int64 | float64 | float32
+}
+
+func Sum[T Numbers](a T, b T) T {
 	return a + b
 }
 
-// comparable
-func contains[T comparable](input []T, value T) bool {
-	for _, v := range input {
-		if v == value {
-			return true
-		}
-	}
-
-	return false
+func Multiply[T Numbers](a T, b T) T {
+	return a * b
 }
 
 type Stack[T any] struct {
@@ -78,5 +91,12 @@ func main() {
 	numbers.Push(22)
 
 	fmt.Println(numbers.Size())
+
+	fmt.Println(Sum(12, 3))
+	fmt.Println(Multiply(2, 4))
+
+	fmt.Println(Multiply(10, 20))             // 200
+	fmt.Println(Multiply(2.5, 4.0))           // 10
+	fmt.Println(Multiply(int64(5), int64(6))) // 30
 
 }
