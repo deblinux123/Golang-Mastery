@@ -20,7 +20,7 @@ import "fmt"
 
 // custom constraint
 type Numbers interface {
-	int | int32 | int64 | float64 | float32
+	~int | ~int32 | ~int64 | ~float64 | ~float32
 }
 
 func Sum[T Numbers](a T, b T) T {
@@ -63,6 +63,8 @@ func (s *Stack[T]) Size() int {
 	return len(s.items)
 }
 
+type userAge int
+
 func main() {
 	// fmt.Println(sum(10, 30))
 	// fmt.Println(sum(10.4, 33.4))
@@ -99,4 +101,7 @@ func main() {
 	fmt.Println(Multiply(2.5, 4.0))           // 10
 	fmt.Println(Multiply(int64(5), int64(6))) // 30
 
+	age := userAge(33)
+	fmt.Println(Sum(userAge(12), userAge(12))) // support enderly type
+	fmt.Println(Multiply(age, age))
 }
