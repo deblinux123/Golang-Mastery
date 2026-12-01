@@ -63,6 +63,10 @@ func (s *Stack[T]) Size() int {
 	return len(s.items)
 }
 
+func printAny[T any](value T) {
+	fmt.Println(value)
+}
+
 type userAge int
 
 func main() {
@@ -104,4 +108,9 @@ func main() {
 	age := userAge(33)
 	fmt.Println(Sum(userAge(12), userAge(12))) // support enderly type
 	fmt.Println(Multiply(age, age))
+
+	printAny("hello")
+	printAny(1211111)
+	printAny(12.33)
+	printAny(false)
 }
